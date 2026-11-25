@@ -29,7 +29,6 @@ class HealthRecord:
     # 딕셔너리로 변환
     def to_dict(self):
         return {
-            "id": self.id,
             "name": self.name,
             "birth_year": self.birth_year,
             "gender": self.gender,
@@ -100,9 +99,15 @@ class HealthManager:
                 f.write(str(r.to_dict()) + "\n")
 
     def load_txt(self):
+        records = []
         try:
             with open("data/health_data.txt", "r", encoding="utf-8") as f:
-                return [ast.literal_eval(line) for line in f]
+                line = f.readline()
+                while line:                              # '' 이면 파일 끝
+                    if line.strip():                     # 빈 줄은 건너뜀
+                     records.append(ast.literal_eval(line))
+                    line = f.readline()                  # 다음 줄 읽기
+            return records
         except (OSError, ValueError, SyntaxError):
             return []
 
